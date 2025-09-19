@@ -1,0 +1,265 @@
+What I’m delivering here
+
+A polished assignment posting (short, clear) you can use in an email/job description.
+
+A README template applicants should include in their repo (so submissions are consistent).
+
+Updated deployment guidance (modern alternatives to the old “Zeit Now” instructions) with concise, safe steps + links. 
+Vercel
++2
+Netlify Docs
++2
+
+A reviewer rubric & scoring matrix for both Assignment 1 (beginner) and Assignment 2 (advanced).
+
+A quick tester checklist (how to verify functionality manually).
+
+A recommended project structure & starter commands and a short list of “sample solution hints”.
+
+Two short email templates (acknowledge receipt / request changes).
+
+You can copy any section below into your hiring docs or email.
+
+1) Polished assignment posting (short)
+
+ReactJS Frontend Assignment — Two levels (both required)
+We have two single-page React assignments (both fetch user data from https://jsonplaceholder.typicode.com/users and show 10 profiles). Applicants must complete both assignments and submit code + a deployed link.
+
+What we expect
+
+Assignment 1 (beginner): Create an exact replica of the demo (desktop). Uses Create React App. Show a loading indicator while fetching. Avatars should be generated from DiceBear using username. Demo: https://react-basic-assignment.psamd.now.sh/ (example).
+
+Assignment 2 (advanced): Responsive app (mobile/tablet/desktop) using Ant Design components (Icons, Buttons, Cards, Grid, Modal, Form). Use forms & event handling, lift state where appropriate. Demo: https://react-advanced-assignment.psamd.now.sh/ (example).
+
+API endpoints
+
+Users data (GET): https://jsonplaceholder.typicode.com/users
+
+Avatars: https://avatars.dicebear.com/v2/avataaars/{{username}}.svg?options[mood][]=happy
+
+Submission
+
+Push code to a public GitHub repo and email link to careers@simplyfi.tech OR zip (without node_modules) and email if <20 MB.
+
+Provide a deployed URL (Vercel / Netlify / GitHub Pages / other). See deployment options below.
+
+Deadline: 2 days from issue.
+
+2) Applicant README template (copy into applicant repo)
+# React Assignment — [Your Full Name]
+
+## Links
+- Deployed demo: https://...
+- GitHub repo: https://github.com/yourname/repo
+
+## Which assignment(s)
+- Assignment 1: ✔ / ✖
+- Assignment 2: ✔ / ✖
+
+## How to run locally
+1. Clone repo
+2. `cd project-folder`
+3. `npm install`
+4. `npm start` (dev server on http://localhost:3000)
+5. `npm run build` (creates production-ready build)
+
+## Features implemented
+- Fetch users from https://jsonplaceholder.typicode.com/users
+- Avatars from DiceBear using username
+- Loading indicator shown until data is ready
+- [Assignment 2 only] Ant Design used for UI, responsive, modal form to edit user (if implemented), search/filter, etc.
+
+## Extra libraries
+- antd (if used), axios (if used), react-router (if used), etc.
+
+## Known issues / limitations
+- List anything you couldn't finish, or browsers not supported.
+
+## Contact
+- Email: you@example.com
+- Notes: anything else you want us to know
+
+3) Updated deployment guidance (short + links)
+
+Note: the old “Zeit Now” (now) CLI was rebranded to Vercel and now has been deprecated — use Vercel’s modern CLI or the web import flow. 
+Stack Overflow
++1
+
+Recommended options (pick one):
+
+A. Vercel (recommended — easy, preview deployments)
+
+Create account at vercel.com.
+
+Push your repo to GitHub.
+
+Import the repo in the Vercel dashboard (automatic). Vercel auto-detects Create React App projects. Or install CLI: npm i -g vercel, then run vercel in project root to deploy. Use vercel --prod for a production deployment. 
+Vercel
++1
+
+B. Netlify
+
+Create account at netlify.com.
+
+Connect your GitHub repo, set build command npm run build and publish directory build. Or use Netlify CLI: npm i -g netlify-cli then netlify deploy --prod --dir=build. 
+Netlify Docs
++1
+
+C. GitHub Pages (if you prefer)
+
+Add "homepage": "https://{username}.github.io/{repo-name}" in package.json.
+
+Install gh-pages and add predeploy and deploy scripts:
+
+npm install gh-pages --save-dev
+"scripts": {
+  "predeploy": "npm run build",
+  "deploy": "gh-pages -d build",
+  ...
+}
+
+
+Run npm run deploy. 
+GitHub
++1
+
+Official CRA deployment docs (cover general options): see Create React App docs. 
+Create React App
+
+4) Reviewer rubric & scoring (100 points each)
+Assignment 1 (Beginner) — total 100
+
+Functionality & correctness (40): shows 10 users, avatar per username, all fields (name, email, phone, address, website, company), loading indicator, basic error handling.
+
+Code & Components (20): CRA used, logical component split (presentational vs container), props used correctly, readable code.
+
+UI & Visual Match (15): layout matches demo on desktop (spacing, fonts, cards).
+
+Build / Deployment / README (10): public repo, deployed link works, README included.
+
+Extra / polish (15): accessibility basics (alt text), clickable phone/mail links, minor testing, small animations, clean CSS.
+
+Pass benchmarks: ≥70 = Pass, 60–69 = Borderline (ask for quick fixes), <60 = Fail.
+
+Assignment 2 (Advanced) — total 100
+
+Functionality & correctness (35): everything from A1 plus responsiveness, Ant Design components used for cards/grid/modal/form, forms work & validate, state lifting if editing.
+
+Code architecture (20): clear separation, custom hooks or utils where appropriate, maintainable state management.
+
+UI / Responsiveness / Pixel-fit (15): matches demo across breakpoints.
+
+Forms & Events (10): controlled components, validation, modal behavior.
+
+Testing & Docs (10): basic unit tests or integration tests (optional but rewarded), good README.
+
+Deployment & Extras (10): deployed site, progressive enhancement, extra features (search/filter/sort).
+
+Pass rule: ≥75 = Strong hire candidate, 65–74 = Consider with notes, <65 = Not ready.
+
+5) Quick manual tester checklist (copyable)
+
+ Open deployed URL — page loads.
+
+ Loading indicator visible on first load until cards appear. (Use cold reload to verify.)
+
+ Exactly 10 user cards displayed (from https://jsonplaceholder.typicode.com/users).
+
+ Avatar images are unique and generated via DiceBear (/v2/avataaars/{{username}}.svg?...).
+
+ Each card shows: Name, Email, Phone, Address (street, suite, city, zipcode), Website (opens in new tab), Company name.
+
+ Links: email uses mailto:, phone uses tel: (or is clearly displayed).
+
+ Error behavior: simulate network offline — app shows an error message or fallback UI.
+
+ Build verification: run npm run build locally and confirm build/ contains static assets.
+
+ Deployed production build serves the same UI.
+
+Assignment 2 specifics:
+
+ Uses Ant Design components (Icons, Buttons, Card, Modal, Form).
+
+ Responsive layout: check mobile/tablet/desktop breakpoints.
+
+ Form: opens in modal, fields are controlled, basic validation works, submit updates UI (mock update).
+
+ Search/filter/sort (if required): functions as expected.
+
+6) Recommended project structure & starter commands
+
+Starter (Create React App)
+
+npx create-react-app react-assignment
+cd react-assignment
+npm start
+
+
+Suggested file layout
+
+src/
+  components/
+    Loader.js
+    UserCard.js
+    UserList.js
+    Header.js
+  hooks/
+    useUsers.js
+  pages/
+    Home.js
+  services/
+    api.js
+  styles/
+    App.css
+  App.js
+  index.js
+
+
+Ant Design (Assignment 2)
+
+npm install antd
+# import reset css in index.js or App.js:
+import 'antd/dist/reset.css';
+
+
+API fetch hint: fetch('https://jsonplaceholder.typicode.com/users').then(res => res.json())
+
+Avatar URL usage
+
+const avatarUrl = `https://avatars.dicebear.com/v2/avataaars/${encodeURIComponent(username)}.svg?options[mood][]=happy`;
+
+7) Sample solution hints / gotchas
+
+The DiceBear avatars are SVGs — ensure <img src={avatarUrl} alt={avatar-${username}} />. If you need to inline them, fetch as image src is fine.
+
+Address formatting: combine street, suite, city, zipcode into one readable line.
+
+Keep network errors graceful: show a friendly message + retry button.
+
+For Assignment 2, follow Ant Design docs for modals and forms (controlled inputs). Use Form.useForm() for form state.
+
+Avoid storing the full user list in nested component state — keep a single source of truth (App or custom hook).
+
+8) Email templates
+
+(A) Acknowledge receipt
+
+Subject: Assignment Submission Received — [Candidate Name]
+
+Hi [Candidate],
+
+Thanks — we received your React assignment submission (GitHub: [link], Deployed: [link]). We’ll review it and get back to you within 3 business days.
+
+Best,
+Hiring Team
+
+
+(B) Request changes / missing info
+
+Subject: Missing Info — React Assignment Submission [Candidate Name]
+
+Hi [Candidate],
+
+Thanks for submitting. We couldn't find your deployed link/README/[missing item]. Could you please update and resend the repo link or provide the deployed URL?
+
